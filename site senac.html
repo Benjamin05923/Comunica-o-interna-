@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicação Interna</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:#333;
+}
+
+header{
+    text-align:center;
+    padding:80px 20px;
+    color:white;
+}
+
+section{
+    background:white;
+    margin:40px auto;
+    padding:40px;
+    max-width:900px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    opacity:0;
+    transform:translateY(50px);
+    transition:all 0.8s ease;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h2{
+    color:#2a5298;
+}
+
+button{
+    background:#2a5298;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:25px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1e3c72;
+}
+
+.quiz-option{
+    display:block;
+    margin:8px 0;
+}
+
+.resultado{
+    font-weight:bold;
+    margin-top:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Comunicação Interna</h1>
+    <p>Conectando pessoas e resultados</p>
+</header>
+
+<section class="reveal">
+<h2>Importância Estratégica</h2>
+<p>A comunicação interna não é apenas troca de informações dentro da empresa, ela é uma ferramenta estratégica que impacta diretamente resultados, produtividade e cultura organizacional.</p>
+</section>
+
+<section class="reveal">
+<h2>Tipos de Comunicação</h2>
+<ul>
+<li>Comunicação Vertical</li>
+<li>Comunicação Horizontal</li>
+<li>Comunicação Formal</li>
+<li>Comunicação Informal</li>
+<li>Comunicação Digital</li>
+</ul>
+</section>
+
+<section class="reveal">
+<h2>Barreiras na Comunicação</h2>
+<ul>
+<li>Ruídos na mensagem</li>
+<li>Falta de clareza</li>
+<li>Excesso de informações</li>
+<li>Falta de feedback</li>
+</ul>
+</section>
+
+<section class="reveal">
+<h2>Impacto na Produtividade</h2>
+<canvas id="grafico"></canvas>
+</section>
+
+<section class="reveal">
+<h2>Quiz: Você entende Comunicação Interna?</h2>
+
+<p>1) Comunicação eficiente significa:</p>
+<label class="quiz-option"><input type="radio" name="q1" value="0"> Falar muito</label>
+<label class="quiz-option"><input type="radio" name="q1" value="1"> Garantir entendimento</label>
+<label class="quiz-option"><input type="radio" name="q1" value="0"> Enviar muitos e-mails</label>
+
+<p>2) Um bom líder deve:</p>
+<label class="quiz-option"><input type="radio" name="q2" value="1"> Ouvir a equipe</label>
+<label class="quiz-option"><input type="radio" name="q2" value="0"> Ignorar feedback</label>
+<label class="quiz-option"><input type="radio" name="q2" value="0"> Centralizar tudo</label>
+
+<br>
+<button onclick="corrigirQuiz()">Ver Resultado</button>
+
+<p class="resultado" id="resultadoQuiz"></p>
+
+</section>
+
+<footer>
+<p>© 2026 - Projeto Comunicação Interna</p>
+</footer>
+
+<script>
+
+/* Animação ao rolar */
+function revealOnScroll(){
+    const reveals = document.querySelectorAll(".reveal");
+    reveals.forEach(section=>{
+        const windowHeight = window.innerHeight;
+        const elementTop = section.getBoundingClientRect().top;
+        if(elementTop < windowHeight - 100){
+            section.classList.add("show");
+        }
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+/* Gráfico */
+const ctx = document.getElementById('grafico').getContext('2d');
+new Chart(ctx,{
+    type:'bar',
+    data:{
+        labels:['Baixa Comunicação','Comunicação Média','Comunicação Alta'],
+        datasets:[{
+            label:'Nível de Produtividade (%)',
+            data:[40,65,90],
+            backgroundColor:['#ff6b6b','#feca57','#1dd1a1']
+        }]
+    }
+});
+
+/* Quiz */
+function corrigirQuiz(){
+    let total = 0;
+    const respostas = document.querySelectorAll('input[type="radio"]:checked');
+    respostas.forEach(resposta=>{
+        total += parseInt(resposta.value);
+    });
+
+    const resultado = document.getElementById("resultadoQuiz");
+
+    if(total === 2){
+        resultado.innerHTML = "Excelente! Você entende bem sobre comunicação interna 👏";
+    } else if(total === 1){
+        resultado.innerHTML = "Bom! Mas ainda pode melhorar 😉";
+    } else {
+        resultado.innerHTML = "Vamos revisar o conteúdo! 📚";
+    }
+}
+
+</script>
+
+</body>
+</html>
